@@ -16,9 +16,11 @@ There is no linter and no test suite. `axe-core` and `playwright-core` are dev d
 
 ## Architecture
 
-**Routing** is a hash lookup in `src/main.tsx`. A hash matching a key of `pages` (`#student`, `#tutor`, `#parent`, `#design-system`) renders that page; any other hash renders Home and scrolls to the element with that id (`#how`, `#questions`), so page keys must not clash with Home section ids. Adding a page means adding to both `pages` and `titles`. Old newtoz.com links (`/?landing=staff`) are mapped by `legacy`, used only when there is no hash.
+**Routing** uses real paths with a small History API hook, no library. `src/routes.ts` lists each page's path, title and description; `src/ui/router.ts` turns ordinary same-origin `<a href="/student">` clicks into page changes and handles scroll and focus; `pages` in `src/main.tsx` maps each route to a component. To add a page, add it to `routes` and `pages` (the type checker enforces the second). `#` is only for sections of Home (`/#how`, `/#questions`). `modernUrl()` redirects old links (`/?landing=staff`, `/#student`).
 
-**Role names differ from the live site.** The code says `tutor`; the live site's URLs say `staff` (landing) and `teacher` (authRole). `liveUrl()` in `src/content.ts` and `legacy` in `main.tsx` translate.
+**One HTML file per page.** The `page-files` plugin in `vite.config.ts` writes `student.html`, `404.html` and so on from `routes`, each with its own title and description. The page body is still rendered in the browser.
+
+**Role names differ from the live site.** The code says `tutor`; the live site's URLs say `staff` (landing) and `teacher` (authRole). `liveUrl()` in `src/content.ts` and `landing` in `src/routes.ts` translate.
 
 **Auth** is a single sheet owned by `App`. Pages receive an `auth` setter and open it with `auth({ role, signup })`. Field lists and validation (`check`) are in `src/ui/Auth.tsx`. Submitting only validates; to connect an API, replace `setDone(true)`, and also remove the "design prototype, nothing is sent" messages there.
 
@@ -43,5 +45,5 @@ There is no linter and no test suite. `axe-core` and `playwright-core` are dev d
 
 - Every animation needs a reduced-motion state: `useReducedMotion()` in components, a media query in CSS. Home's "Pause motion" button sets `data-still="on"` on `<html>`, which pauses CSS animations; JS-driven loops must check it themselves (see `Face` in `Home.tsx`).
 - Claims in `content.ts` were taken from the public newtoz.com pages. Do not invent product facts or figures.
-- `vite.config.ts` uses `base: './'`, so the build works from any subpath; keep asset URLs relative.
-- `vercel.json` has no SPA rewrite on purpose: routing is by hash, so only `/` is ever requested. If real paths (`/student`) are added, add a rewrite and change `base` to `/`, or assets will 404 on nested paths.
+- The site must be served from the root of a domain: links and assets use absolute paths.
+- `vercel.json` uses `cleanUrls` to serve `student.html` at `/student`. Do not add a catch-all rewrite to `index.html`: it would hide `404.html` and give every page the Home title.

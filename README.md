@@ -16,4 +16,4 @@ Deploying to Vercel: import the repository, or run `npx vercel`. `vercel.json` h
 - `src/ui/` is the component kit. `src/pages/` is the pages.
 
 The forms check answers but do not call an API. To connect them, replace `setDone(true)` in `src/ui/Auth.tsx`.
-Existing links such as `/?landing=staff` open the matching new page.
+Pages have normal addresses (`/student`, `/tutor`, `/parent`), listed in `src/routes.ts`. Older links such as `/?landing=staff` and `/#student` open the matching page.

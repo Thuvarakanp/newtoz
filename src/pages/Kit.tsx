@@ -40,7 +40,7 @@ export function Kit() {
       <div className="kit-art"><Book /><OpenBook /><Pencil /><Bulb /><Plane d="#2fdaba" c="#94e7df" /><Planet /><Star /><Cloud tone="#94e7df" shade="#2fdaba" /></div>
 
       <h2>Buttons and switches</h2>
-      <div className="row"><Button>Main action</Button><Button look="sun">On dark scenes</Button><Button look="line">Second action</Button><Button disabled>Not available</Button><Button busy={busy} onClick={() => { setBusy(true); setTimeout(() => setBusy(false), 1600); }}>Show loading</Button><a className="link" href="#design-system">Text link</a></div>
+      <div className="row"><Button>Main action</Button><Button look="sun">On dark scenes</Button><Button look="line">Second action</Button><Button disabled>Not available</Button><Button busy={busy} onClick={() => { setBusy(true); setTimeout(() => setBusy(false), 1600); }}>Show loading</Button><a className="link" href="/design-system">Text link</a></div>
       <Switch label="Example" value={tab} onChange={setTab} options={[{ v: 'a', t: 'Student' }, { v: 'b', t: 'Tutor' }, { v: 'c', t: 'Parent' }]} />
 
       <h2>Form fields</h2>

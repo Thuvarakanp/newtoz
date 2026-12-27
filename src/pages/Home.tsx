@@ -45,7 +45,7 @@ function Hero({ auth }: { auth: Auth }) {
       <motion.div className="hero-bits" style={{ y: back }} aria-hidden="true"><Book className="hb hb1" /><Pencil className="hb hb2" /><Star className="hb hb3" /><Plane className="hb hb4" c="#94e7df" d="#2fdaba" /></motion.div>
       <h1>Shape <span className="nb">your <Face /></span> bright <span className="nb">future, <Ink k="wing" c="#ffd66b" spin /></span> one small <span className="nb"><Ink k="book" c="#ff7f66" /> lesson</span> at a time</h1>
       <p className="lead">Lessons, past papers, tests and tuition in one place, for students, tutors and parents across Sri Lanka.</p>
-      <div className="row"><Button onClick={() => auth({ role: 'student', signup: true })}>Join as a student</Button><LinkButton look="line" href="#how">See how it works</LinkButton></div>
+      <div className="row"><Button onClick={() => auth({ role: 'student', signup: true })}>Join as a student</Button><LinkButton look="line" href="/#how">See how it works</LinkButton></div>
       <motion.div className="hero-tozy" style={{ y, x, rotate: r }}><div className="float"><Tozy pose="flying" title="Tozy, a flying baby elephant in a graduation cap" /></div><Cloud className="hero-cloud" tone="#c7f4f2" shade="#94e7df" /></motion.div>
     </div></section>);
 }
@@ -57,9 +57,9 @@ export function Home({ auth }: { auth: Auth }) {
   return (<>
     <Hero auth={auth} />
     <section className="doors3"><div className="center"><h2><Words text="Which one are you?" /></h2></div>
-      <ul className="wrap">{roles.map(r => <li key={r}><a href={`#${r}`} style={{ background: cards[r].c }}><Tozy pose={cards[r].pose} /><strong>{roleInfo[r].name}s</strong><span>{roleInfo[r].line}</span></a></li>)}</ul></section>
+      <ul className="wrap">{roles.map(r => <li key={r}><a href={`/${r}`} style={{ background: cards[r].c }}><Tozy pose={cards[r].pose} /><strong>{roleInfo[r].name}s</strong><span>{roleInfo[r].line}</span></a></li>)}</ul></section>
     <Stack items={facts} label="Newtoz at a glance" />
-    <section className="center say"><h2><Words text="Every student learns in their own way. Newtoz gives them room to do it." /></h2><LinkButton href="#student">See the student portal</LinkButton></section>
+    <section className="center say"><h2><Words text="Every student learns in their own way. Newtoz gives them room to do it." /></h2><LinkButton href="/student">See the student portal</LinkButton></section>
     <Drift names={['class', 'library', 'sports', 'desk', 'home', 'video', 'papers', 'sky']} paused={paused} onPause={() => setPaused(!paused)} />
     <Bloom title="Everything you need, waiting in one portal" items={tiles}><Button look="sun" onClick={() => auth({ role: 'student', signup: true })}>Join as a student</Button></Bloom>
     <section className="how" id="how"><div className="center"><h2><Words text="Four steps, whoever you are" /></h2><p className="lead">From signing up to seeing results.</p><Switch label="Show the steps for" value={role} options={roles.map(r => ({ v: r, t: roleInfo[r].name }))} onChange={setRole} /></div>
