@@ -1,0 +1,12 @@
+.tozy{--tz-body:#27c4d2;--tz-shade:#119fb0;--tz-light:#c7f4f2;--tz-ear:#94e7df;--tz-wing:#ffd66b;--tz-wing-shade:#eeb63a;--tz-cap:#075e63;--tz-cap-shade:#04454a;--tz-tassel:#ffd66b;--tz-ink:#172f32;--tz-cheek:#ff9d8a;--tz-nail:#fff9ee;--tz-prop:#ff7f66;--tz-paper:#fff9ee;display:block;width:100%;height:auto;overflow:visible}
+.tz-wing{transform-origin:286px 322px;animation:tz-flap 2.8s ease-in-out infinite alternate}
+.tz-head{transform-origin:240px 262px;animation:tz-nod 5.6s ease-in-out infinite alternate}
+.tz-ear{transform-origin:160px 160px;animation:tz-ear 2.8s ease-in-out infinite alternate}
+.tz-tassel{transform-origin:240px 67px;animation:tz-nod 2.8s ease-in-out infinite alternate-reverse}
+.tz-eye{transform-box:fill-box;transform-origin:center;animation:tz-blink 5.2s infinite}
+@keyframes tz-flap{from{transform:rotate(5deg)}to{transform:rotate(-9deg)}}
+@keyframes tz-nod{from{transform:rotate(-1.2deg)}to{transform:rotate(1.6deg)}}
+@keyframes tz-ear{from{transform:rotate(-2deg)}to{transform:rotate(3deg)}}
+@keyframes tz-blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.tozy.is-still *{animation:none}
+@media (prefers-reduced-motion:reduce){.tozy *{animation:none!important}}

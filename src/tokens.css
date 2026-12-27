@@ -1,0 +1,20 @@
+/* Newtoz design tokens. Change the brand here and every page and drawing follows. */
+:root{
+  --turquoise:#2fdaba; --aqua:#94e7df; --mint:#c7f4f2; /* these three are sampled from the current Newtoz logo */
+  --teal:#075e63; --night:#04383d;
+  --cream:#fff9ee; --yellow:#ffd66b; --coral:#ff7f66; --ink:#172f32; --ink-soft:#456063; --white:#fff; --error:#a3281c;
+  --page:#fcfdfa; --panel:var(--white); --wash:var(--mint); --head:var(--teal); --text:var(--ink); --text-soft:var(--ink-soft); --line:#b9d6d3;
+  --sky:var(--turquoise); --sky-head:var(--night); --sky-text:var(--night); --sun:var(--cream); --ground:var(--teal);
+  --display:'Gabarito Variable','Trebuchet MS',sans-serif; --body:'DM Sans Variable',system-ui,sans-serif;
+  --t-hero:clamp(2.55rem,6.5vw,6.25rem); --t-1:clamp(2.1rem,4.3vw,4.1rem); --t-2:clamp(1.75rem,2.9vw,2.6rem); --t-3:clamp(1.25rem,1.6vw,1.5rem);
+  --t-lead:clamp(1.125rem,1.45vw,1.375rem); --t-body:1.0625rem; --t-small:.9375rem;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px; --s8:128px;
+  --section:clamp(72px,10vw,152px); --gutter:clamp(20px,5.5vw,80px); --max:1280px;
+  --r-s:12px; --r-m:24px; --r-l:48px; --stroke:3px;
+  --ease:cubic-bezier(.22,.8,.3,1); --fast:.18s; --slow:.7s;
+}
+
+:root[data-mode=dark]{
+  --page:#08282c; --panel:#0f383d; --wash:#0c4247; --head:#c7f4f2; --text:#eefaf6; --text-soft:#b2d2ce; --line:#2f6469; --error:#ffb3a5;
+  --sky:#0a565b; --sky-head:#fff9ee; --sky-text:#e4faf5; --sun:#c7f4f2; --ground:#04383d;
+}
