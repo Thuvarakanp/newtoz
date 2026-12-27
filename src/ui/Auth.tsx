@@ -39,10 +39,11 @@ export function AuthSheet({ state, set }: { state: AuthState | null; set: (s: Au
 function AuthForm({ state, set }: { state: AuthState; set: (s: AuthState | null) => void }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
   const doneRef = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { if (done) doneRef.current?.focus(); }, [done]);
+  useEffect(() => { if (done) { doneRef.current?.focus(); doneRef.current?.closest("dialog")?.scrollTo(0, 0); } }, [done]);
   /** The form stays mounted, so focus and answers shared between roles survive a change. */
-  const change = (s: AuthState) => { setErrors({}); set(s); };
+  const change = (s: AuthState) => { setErrors({}); set(s); if (s.signup !== state.signup) heading.current?.focus(); };
   const fields = state.signup ? signup[state.role] : signin;
   const info = roleInfo[state.role];
   const count = Object.keys(errors).length;
@@ -67,13 +68,23 @@ function AuthForm({ state, set }: { state: AuthState; set: (s: AuthState | null)
         </div>
       ) : (
         <>
-          <div className="auth-head"><h2>{state.signup ? 'Come and join us' : 'Good to see you again'}</h2><Tozy pose={state.signup ? 'welcoming' : 'waving'} /></div>
+          <div className="auth-head">
+            <div>
+              <h2 ref={heading} tabIndex={-1}>{state.signup ? 'Create an account' : 'Welcome back!'}</h2>
+              <p>{state.signup ? 'Choose your account type.' : 'Choose your portal to sign in.'}</p>
+            </div>
+            <Tozy pose={state.signup ? 'welcoming' : 'waving'} />
+          </div>
           <Switch label="Who are you?" value={state.role} options={roles.map(r => ({ v: r, t: roleInfo[r].name }))} onChange={role => change({ ...state, role })} />
-          <p className="note">Design prototype. Nothing you type here is sent or saved.</p>
-          <form noValidate onSubmit={submit} autoComplete="off">
-            <p className="form-alert" role="alert">{count > 0 && (count === 1 ? 'One answer needs another look.' : `${count} answers need another look.`)}</p>
-            <div className="fields">{fields.map(f => <Field key={f.name} {...f} error={errors[f.name]} />)}</div>
-            <Button type="submit">{state.signup ? info.join : 'Sign in'}</Button>
+          <p className="note">Preview only. Use sample details. Nothing is sent or saved.{' '}
+            <a className="link" href={liveUrl(state.role, state.signup)} target="_blank" rel="noreferrer">Open the live {info.name.toLowerCase()} portal</a>
+          </p>
+          <form noValidate onSubmit={submit} autoComplete="off" onChange={ev => {
+            if (count) setErrors(check(fields, new FormData(ev.currentTarget), state.signup));
+          }}>
+            <p className="form-alert" role="alert">{count > 0 && (count === 1 ? 'Check the highlighted field.' : `${count} fields need attention.`)}</p>
+            <div className="fields">{fields.map(f => <Field key={f.name === 'password' ? f.autoComplete : f.name} {...f} error={errors[f.name]} />)}</div>
+            <Button type="submit">{state.signup ? info.join : info.signIn}</Button>
           </form>
           <p className="auth-swap">{state.signup ? 'Already have an account?' : 'New to Newtoz?'} <button type="button" className="link" onClick={() => change({ ...state, signup: !state.signup })}>{state.signup ? 'Sign in' : 'Create an account'}</button></p>
         </>)}

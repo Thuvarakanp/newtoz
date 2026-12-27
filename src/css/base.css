@@ -66,10 +66,37 @@ main:focus,[tabindex='-1']:is(h2,h3):focus{outline:none}
 
 /* Dialogs and forms */
 .sheet{border:0;padding:0;color:var(--text);background:var(--page);max-width:none;max-height:none;overscroll-behavior:contain}.sheet::backdrop{background:rgb(4 56 61/.62)}
-.sheet-auth{margin:0 0 0 auto;width:min(100%,560px);height:100dvh;border-radius:40px 0 0 40px}.sheet-auth[open]{animation:slide .4s var(--ease)}@keyframes slide{from{transform:translateX(60px)}}
-.auth{padding:20px clamp(20px,5vw,44px) 48px}.auth-top{display:flex;justify-content:space-between;align-items:center;min-height:56px}
-.auth-head{display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:end;gap:12px;border-bottom:3px solid var(--line);margin-top:12px}.auth-head h2{font-size:2.5rem;padding-bottom:24px}.auth-head .tozy{margin-bottom:-9px}
-.auth .switch{display:flex;margin:var(--s3) 0 var(--s2)}.auth .switch button{flex:1;padding:0 8px}.note{font-size:var(--t-small);color:var(--text-soft)}
+.sheet-auth{margin:auto;width:min(540px,100% - 32px);max-height:calc(100dvh - 40px);border-radius:30px;box-shadow:0 24px 80px #04383d42}
+.sheet-auth::backdrop{backdrop-filter:blur(5px)}
+.sheet-auth[open]{animation:auth-enter .25s var(--ease)}
+@keyframes auth-enter{from{opacity:0;transform:translateY(12px)}}
+.auth{padding:12px clamp(18px,4vw,36px) 24px}
+.auth-top{display:flex;justify-content:space-between;align-items:center;min-height:56px}
+.auth .auth-top{position:sticky;top:0;z-index:3;background:var(--page)}
+.auth-top .round{color:inherit}
+.auth-head{display:grid;grid-template-columns:1fr 104px;align-items:center;gap:6px;padding:4px 12px 4px 20px;margin:10px 0 16px;background:var(--wash);border-radius:20px}
+.auth-head h2{font-size:clamp(1.6rem,5vw,2rem);scroll-margin-top:66px}
+.auth-head p{margin-top:6px;font-size:.96rem;line-height:1.35}
+.auth .switch{display:flex;margin:0;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:18px}
+.auth .switch button{flex:1;padding:0 4px;min-height:44px}
+.auth .switch i{border-radius:14px}
+.auth .note{font-size:.9rem;line-height:1.5;color:var(--text-soft);margin:14px 0 18px}
+.auth .fields{gap:16px;margin-bottom:22px}
+.auth .field label{font-size:.96rem}
+.auth .field :is(input,select){height:52px;border-width:1.5px;border-radius:12px;scroll-margin-top:100px}
+.auth .field-box:has(.field-eye) input{padding-right:80px}
+.auth .field-eye{top:4px;color:var(--head)}
+.auth .form-alert:empty{display:none}
+.auth .form-alert{margin-bottom:12px}
+.auth .auth-swap{text-align:center;margin-top:12px;font-size:1rem}
+.auth .auth-done{justify-items:center;text-align:center;padding-top:8px}
+.auth .auth-done .tozy{width:min(50%,180px)}
+@media(max-width:640px){
+  .sheet-auth{width:100%;height:100dvh;max-height:100dvh;border-radius:0}
+  .auth-head{grid-template-columns:1fr 24%;padding:16px}
+  .auth .fields{grid-template-columns:1fr}
+  .auth .switch button{font-size:.96rem}
+}
 .form-alert{color:var(--error);font-weight:700;min-height:1.6em;margin-top:8px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;margin-bottom:28px}
 .is-wide{grid-column:1/-1}.field label{font-weight:700;display:block;margin-bottom:6px}.field small{font-weight:400;color:var(--text-soft);font-size:1em}.field-box{position:relative}
 .field input,.field select{width:100%;height:56px;border-radius:16px;border:3px solid var(--fb,#6f9a98);background:var(--panel);color:var(--text);font:500 1.0625rem var(--body);padding:0 16px;appearance:none}

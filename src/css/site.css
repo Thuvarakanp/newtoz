@@ -156,7 +156,7 @@ footer{position:relative}.page-end{position:relative;z-index:1;background:var(--
 @media(max-width:640px){.foot>div:last-child{grid-column:1/-1}.nav{height:68px;padding:0 8px 0 16px;gap:4px}.nav-end .btn svg{display:none}.nav .logo{font-size:1.350rem}.nav .logo svg{width:38px}.nav-end{gap:2px}.nav .btn>span{padding:0 16px}
   .hero .row,.rhero .row{flex-direction:column}.hero h1{font-size:clamp(2.200rem,10.300vw,3.400rem)}.rhero h1{font-size:clamp(2.500rem,12vw,3.400rem)}
   .rhero-scene{height:88vw}.cork{grid-template-columns:minmax(0,1fr);margin-inline:var(--side)}.pin,.cork-tozy{grid-column:1}.cork-tozy{width:220px;margin-inline:auto}
-  .sheet-auth{border-radius:0}.auth-head{grid-template-columns:minmax(0,1fr) 110px}.auth-head h2{font-size:2rem}}
+}
 @media(max-width:380px){.nav .logo{gap:5px;font-size:1.200rem}.nav .logo svg{width:32px}.nav .btn>span{padding:0 10px;font-size:1rem}.nav .round{width:44px}.rhero h1{font-size:2.250rem}}
 /* Short screens, such as a phone on its side: panels are taller than the view, so do not pin them */
 @media(max-height:560px){.stack-pin .pair{position:relative;top:0;margin-bottom:var(--s3)}}
